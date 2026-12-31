@@ -8,7 +8,7 @@ Bu proje, popüler Wordle oyununun tamamen Türkçe ve her saat başı değişen
 
 Oyuna hemen başlamak için aşağıdaki linke tıklayın:
 
-**🔗 [https://resinder.github.io/tr-wordle-hourly/](https://resinder.github.io/tr-wordle-hourly/)**
+**🔗 [https://racknroll.github.io/tr-wordle-hourly/](https://racknroll.github.io/tr-wordle-hourly/)**
 
 ---
 
@@ -66,7 +66,7 @@ Projeyi kendi bilgisayarınızda çalıştırmak için aşağıdaki adımları i
 ### Adım 1: Repository'i Klonlayın
 
 ```bash
-git clone https://github.com/Resinder/tr-wordle-hourly.git
+git clone https://github.com/racknroll/tr-wordle-hourly.git
 cd tr-wordle-hourly
 ```
 
@@ -194,19 +194,19 @@ Bu proje **MIT Lisansı** altında lisanslanmıştır. Detaylar için [LICENSE](
 
 Sorularınız veya önerileriniz için:
 
-- 🐛 [Issue Açın](https://github.com/Resinder/tr-wordle-hourly/issues)
-- 💬 [Discussions](https://github.com/Resinder/tr-wordle-hourly/discussions)
+- 🐛 [Issue Açın](https://github.com/racknroll/tr-wordle-hourly/issues)
+- 💬 [Discussions](https://github.com/racknroll/tr-wordle-hourly/discussions)
 - 📧 GitHub profili üzerinden iletişime geçin
 
 ---
 
 ## 📊 Proje Durumu
 
-![GitHub repo size](https://img.shields.io/github/repo-size/Resinder/tr-wordle-hourly)
-![GitHub stars](https://img.shields.io/github/stars/Resinder/tr-wordle-hourly)
-![GitHub forks](https://img.shields.io/github/forks/Resinder/tr-wordle-hourly)
-![GitHub issues](https://img.shields.io/github/issues/Resinder/tr-wordle-hourly)
-![GitHub last commit](https://img.shields.io/github/last-commit/Resinder/tr-wordle-hourly)
+![GitHub repo size](https://img.shields.io/github/repo-size/racknroll/tr-wordle-hourly)
+![GitHub stars](https://img.shields.io/github/stars/racknroll/tr-wordle-hourly)
+![GitHub forks](https://img.shields.io/github/forks/racknroll/tr-wordle-hourly)
+![GitHub issues](https://img.shields.io/github/issues/racknroll/tr-wordle-hourly)
+![GitHub last commit](https://img.shields.io/github/last-commit/racknroll/tr-wordle-hourly)
 
 ---
 

@@ -1,57 +1,86 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Modern Türkçe Wordle</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🟩</text></svg>">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saatlik Kelime</title>
+  <meta name="description" content="Beş harfli kelimeyi altı tahminde bul. Her saat başı yeni kelime, herkese aynı.">
+  <meta property="og:title" content="Saatlik Kelime">
+  <meta property="og:description" content="Beş harfli kelimeyi altı tahminde bul. Her saat başı yeni kelime, herkese aynı.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#dce6f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101833" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%232444c8'/><path d='M16 1a15 15 0 0 1 0 30z' fill='%23e0609f'/></svg>">
+  <link rel="preload" href="font/afacad-flux-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="wait-overlay">
-        <div class="overlay-content">
-            <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExYXE2cTBkMXQ4NG9tajZoZmd5b3A3MDBxdTQ3NzZtMWFwZ3J1MXNlYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/7lsw8RenVcjCM/giphy.gif" width="120">
-            <h2>YENİ KELİME YOLDA</h2>
-            <p>Kedi ekipleri sunucuyu güncelliyor...</p>
-            <div class="loader-bar"><div class="loader-progress"></div></div>
-        </div>
+  <header>
+    <h1>Saatlik Kelime</h1>
+    <div id="clock">
+      <svg id="dial" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+      <p><span id="left">--:--</span> <span class="unit">sonra yeni kelime</span></p>
+    </div>
+    <div class="tools">
+      <button type="button" data-open="help">Nasıl oynanır</button>
+      <button type="button" data-open="stats">İstatistik</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="fresh" hidden>
+      <p>Yeni kelime çıktı. Bunu bitirebilirsin.</p>
+      <button type="button" class="next">Yenisine geç</button>
     </div>
 
-    <div class="container">
-        <header>
-            <h1>TÜRKÇE <span class="highlight">WORDLE</span></h1>
-            <div id="timer">Yeni kelimeye: <span>--:--</span></div>
-        </header>
+    <div id="board" tabindex="-1" role="group" aria-label="Tahminler"></div>
 
-        <div id="message-container"></div>
-        <main id="game-board"></main>
-
-        <nav id="keyboard">
-            <div class="keyboard-row">
-                <button class="key" data-key="E">E</button><button class="key" data-key="R">R</button>
-                <button class="key" data-key="T">T</button><button class="key" data-key="Y">Y</button>
-                <button class="key" data-key="U">U</button><button class="key" data-key="I">I</button>
-                <button class="key" data-key="O">O</button><button class="key" data-key="P">P</button>
-                <button class="key" data-key="Ğ">Ğ</button><button class="key" data-key="Ü">Ü</button>
-            </div>
-            <div class="keyboard-row">
-                <button class="key" data-key="A">A</button><button class="key" data-key="S">S</button>
-                <button class="key" data-key="D">D</button><button class="key" data-key="F">F</button>
-                <button class="key" data-key="G">G</button><button class="key" data-key="H">H</button>
-                <button class="key" data-key="J">J</button><button class="key" data-key="K">K</button>
-                <button class="key" data-key="L">L</button><button class="key" data-key="Ş">Ş</button>
-                <button class="key" data-key="İ">İ</button>
-            </div>
-            <div class="keyboard-row">
-                <button class="key wide" data-key="ENTER">GİR</button>
-                <button class="key" data-key="Z">Z</button><button class="key" data-key="C">C</button>
-                <button class="key" data-key="V">V</button><button class="key" data-key="B">B</button>
-                <button class="key" data-key="N">N</button><button class="key" data-key="M">M</button>
-                <button class="key" data-key="Ö">Ö</button><button class="key" data-key="Ç">Ç</button>
-                <button class="key wide" data-key="BACKSPACE">⌫</button>
-            </div>
-        </nav>
+    <div id="line">
+      <ul id="legend">
+        <li><i class="disc full"></i>yerinde</li>
+        <li><i class="disc half"></i>başka yerde</li>
+        <li><i class="disc none"></i>yok</li>
+      </ul>
+      <p id="say" role="status"></p>
     </div>
-    <script src="script.js"></script>
+
+    <div id="keys" role="group" aria-label="Klavye"></div>
+
+    <section id="end" aria-labelledby="verdict" hidden>
+      <h2 id="verdict" tabindex="-1"></h2>
+      <p id="again"></p>
+      <div class="actions">
+        <button type="button" class="next main">Yeni kelimeyi oyna</button>
+        <button type="button" id="share">Sonucu paylaş</button>
+      </div>
+    </section>
+
+    <p id="live" class="unseen" role="status"></p>
+    <noscript>Oyun için tarayıcında JavaScript açık olmalı.</noscript>
+  </main>
+
+  <dialog id="help" aria-labelledby="help-title">
+    <h2 id="help-title">Nasıl oynanır</h2>
+    <p>Beş harfli kelimeyi altı tahminde bul. Her tahminden sonra harflerin dairesi dolar:</p>
+    <ul>
+      <li><i class="disc full"></i><span><b>Tam daire:</b> harf kelimede var ve yerinde.</span></li>
+      <li><i class="disc half"></i><span><b>Yarım daire:</b> harf kelimede var, yeri başka.</span></li>
+      <li><i class="disc none"></i><span><b>Boş:</b> harf kelimede yok.</span></li>
+    </ul>
+    <p>Her saat başı yeni kelime çıkar ve herkes aynı kelimeyi arar. Saat dolarken oynuyorsan oyunun bozulmaz, bitirip yenisine geçersin.</p>
+    <p>Kâğıt gibi şapkalı kelimeleri şapkasız yaz: KAĞIT.</p>
+    <form method="dialog"><button>Kapat</button></form>
+  </dialog>
+
+  <dialog id="stats" aria-labelledby="stats-title">
+    <h2 id="stats-title">İstatistik</h2>
+    <dl id="totals"></dl>
+    <h3>Kaçıncı tahminde buldun</h3>
+    <ol id="tries"></ol>
+    <p class="note">Yalnızca bu cihazda tutulur.</p>
+    <form method="dialog"><button>Kapat</button></form>
+  </dialog>
+
+  <script type="module" src="script.js"></script>
 </body>
 </html>
